@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../lib/prisma';
+import { JWT_SECRET } from '../lib/auth-config';
 
 export interface AuthRequest extends Request {
   user?: {
@@ -22,7 +23,7 @@ export async function authenticate(req: AuthRequest, res: Response, next: NextFu
   const token = authHeader.split(' ')[1];
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret') as {
+    const decoded = jwt.verify(token, JWT_SECRET) as {
       id: string;
       email: string;
       role: string;

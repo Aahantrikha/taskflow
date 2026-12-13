@@ -5,7 +5,7 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
 export function TopNavbar() {
-  const { searchQuery, setSearchQuery, setCommandOpen, activities, isPunchedIn, punchIn, punchOut, notifications, user } = useStore();
+  const { searchQuery, setSearchQuery, setCommandOpen, activities, isPunchedIn, punchIn, punchOut, notifications } = useStore();
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [punching, setPunching] = useState(false);

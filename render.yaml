@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aahan-taskflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build && npm ci --prefix server && npm run build --prefix server
+    startCommand: npm start --prefix server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false

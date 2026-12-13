@@ -30,7 +30,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function PunchCard() {
-  const { isPunchedIn, punchRecord, punchIn, punchOut, user } = useStore();
+  const { isPunchedIn, punchRecord, punchIn, punchOut } = useStore();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
 
