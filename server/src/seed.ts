@@ -8,6 +8,9 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.env.NODE_ENV === 'production' || process.env.CONFIRM_DEMO_SEED !== 'delete-all-data') {
+    throw new Error('Demo seed deletes all records and uses published passwords. It is disabled in production and requires CONFIRM_DEMO_SEED=delete-all-data elsewhere.');
+  }
   console.log('🌱 Seeding database...');
 
   // Clear existing data
