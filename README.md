@@ -4,7 +4,7 @@ A full-stack collaborative task management application with role-based access co
 
 ## 🚀 Live Application
 
-**[https://taskflow-production-d1fe.up.railway.app](https://taskflow-production-d1fe.up.railway.app)**
+**[Free Render preview](https://aahan-taskflow.onrender.com/)**
 
 ## Tech Stack
 
@@ -35,7 +35,6 @@ cp .env.example .env
 # Edit .env with your DATABASE_URL, JWT_SECRET
 npm install
 npx prisma migrate dev
-npm run db:seed
 npm run dev
 ```
 
@@ -78,21 +77,15 @@ Go to [railway.app](https://railway.app) and create a new project.
 - Build command: `npm install && npm run build`
 - Start command: `npx serve dist -s -l $PORT`
 
-### 5. Seed the database
+### 5. Create the first admin
 
-After backend deploys, open the Railway shell and run:
+Sign up through the app using an account you control. With that database's `DATABASE_URL` set in a local secure environment, run from `server`:
+
 ```bash
-npx ts-node src/seed.ts
+npm run db:bootstrap-admin -- your-account@example.com
 ```
 
-## Demo Accounts
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | alex@taskflow.io | password |
-| Project Lead | sarah@taskflow.io | password |
-| Quality Reviewer | james@taskflow.io | password |
-| Tasker | emily@taskflow.io | password |
+The command promotes only that existing account and refuses to run if an admin already exists. Sign out and back in afterward to refresh the role in the browser. Do not use `db:seed` on a deployed database: it deletes existing records and creates accounts with a published password.
 
 ## Environment Variables
 
