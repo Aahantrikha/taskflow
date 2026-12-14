@@ -6,12 +6,16 @@ A full-stack collaborative task management application with role-based access co
 
 **[Free Render preview](https://aahan-taskflow.onrender.com/)**
 
+## Support
+
+For help with this preview, contact [aahantrikha19@gmail.com](mailto:aahantrikha19@gmail.com).
+
 ## Tech Stack
 
 - **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS + Zustand + Framer Motion
 - **Backend**: Node.js + Express + Prisma ORM + PostgreSQL
 - **Auth**: JWT-based authentication
-- **Deployment**: Railway
+- **Deployment**: Render free preview
 
 ## Roles
 
