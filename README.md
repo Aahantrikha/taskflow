@@ -6,6 +6,8 @@ A full-stack collaborative task management application with role-based access co
 
 **[Free Render preview](https://aahan-taskflow.onrender.com/)**
 
+The existing service runs in Virginia and is preserved for current users. A separate Singapore preview is pending an isolated database connection and live verification; no Singapore URL is claimed yet.
+
 ## Support
 
 For help with this preview, contact [aahantrikha19@gmail.com](mailto:aahantrikha19@gmail.com).
