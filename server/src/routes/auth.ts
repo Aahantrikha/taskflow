@@ -7,7 +7,7 @@ import { authenticate, AuthRequest } from '../middleware/auth';
 
 const router = Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
+import { JWT_SECRET } from '../lib/auth-config';
 const JWT_EXPIRES = '7d';
 
 function generateToken(user: { id: string; email: string; role: string; name: string }) {
